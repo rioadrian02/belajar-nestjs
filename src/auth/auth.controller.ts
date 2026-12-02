@@ -4,6 +4,7 @@ import { AuthService } from './auth.service.js';
 import { LoginDto } from './dto/login.dto.js';
 import { type AuthRequest } from './auth.guard.js';
 import { AuthGuard } from './auth.guard.js';
+import { Throttle } from '@nestjs/throttler';
 
 @Controller('auth')
 export class AuthController {
@@ -12,8 +13,9 @@ export class AuthController {
     @Post('register')
     async register(@Body() body: CreateUserDto) {
         return this.authService.register(body);
-    }
+    }  
 
+    @Throttle({ default: {limit: 5, ttl: 60000}})
     @Post('login')
     @HttpCode(200)
     async login(@Body() body: LoginDto) {

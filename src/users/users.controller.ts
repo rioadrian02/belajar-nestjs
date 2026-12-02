@@ -1,6 +1,5 @@
-import { Body, Controller, Get, Param, Post, UseGuards } from '@nestjs/common';
+import { Controller, Get, Param, UseGuards } from '@nestjs/common';
 import { UsersService } from './users.service.js';
-import { CreateUserDto } from './dto/create-user.dto.js';
 import { Roles } from '../auth/roles.decorator.js';
 import { Role } from '../generated/prisma/client.js';
 import { RolesGuard } from '../auth/roles.guard.js';
