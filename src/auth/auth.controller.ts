@@ -5,7 +5,7 @@ import { LoginDto } from './dto/login.dto.js';
 import { type AuthRequest } from './auth.guard.js';
 import { AuthGuard } from './auth.guard.js';
 import { Throttle } from '@nestjs/throttler';
-import { ApiOperation, ApiTags } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 
 @ApiTags('Auth')
 @Controller('auth')
@@ -28,6 +28,14 @@ export class AuthController {
             summary: 'Masuk ke akun',
             description: 'masuk ke dalam akun yang terdaftar menggunakan email dan password'
     })
+    @ApiResponse({
+        status: 200,
+        description: "Login berhasil"
+    })
+    @ApiResponse({
+        status: 401,
+        description: "Email atau password salah"
+    })
     async login(@Body() body: LoginDto) {
         return this.authService.login(body);
     }
@@ -38,6 +46,7 @@ export class AuthController {
             summary: 'Melihat data akun',
             description: 'Melihat data akun sendiri.'
     })
+    @ApiBearerAuth()
     getMe(@Req() request: AuthRequest) {
         return request.user;
     }

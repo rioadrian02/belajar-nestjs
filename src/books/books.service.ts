@@ -1,7 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service.js';
-import { CreateBookDto } from './dto/create-book.dto.js';
-import { UpdateBookDto } from './dto/update-book.dto.js';
+import { CreateBookDto } from './dto/request/create-book.dto.js';
+import { UpdateBookDto } from './dto/request/update-book.dto.js';
 
 @Injectable()
 export class BooksService {

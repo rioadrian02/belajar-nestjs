@@ -9,13 +9,18 @@ import { AuthModule } from './auth/auth.module.js';
 import { BooksController } from './books/books.controller.js';
 import { UsersController } from './users/users.controller.js';
 import { AuthController } from './auth/auth.controller.js';
-import { ThrottlerModule, ThrottlerGuard } from '@nestjs/throttler'
-
+import { ThrottlerModule, ThrottlerGuard } from '@nestjs/throttler';
 import { RequestLoggerMiddleware } from './common/middlewares/request-logger.middleware.js';
 import { APP_GUARD } from '@nestjs/core';
+import { ConfigModule } from '@nestjs/config';
+import { envValidationSchema } from './config/env.validation.js';
 
 @Module({
   imports: [
+    ConfigModule.forRoot({
+      isGlobal: true,
+      validationSchema: envValidationSchema,
+    }),
     ThrottlerModule.forRoot([
       {
         ttl: 60000,
